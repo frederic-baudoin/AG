@@ -1,4 +1,4 @@
-# Référence des fonctions ag2
+# Référence des fonctions algographic
 
 Le repère est celui de Processing : l'origine (0, 0) est en haut à gauche, x va vers la droite, y vers le bas. Les coordonnées et les tailles sont en pixels (sauf après `scale()`).
 
@@ -10,7 +10,7 @@ Le repère est celui de Processing : l'origine (0, 0) est en haut à gauche, x v
 | `background(...)` | Remplit tout le fond avec une couleur (voir *Couleurs*). |
 | `clear()` | Efface tout ce qui a été dessiné (le fond redevient blanc). |
 | `save(nom)` | Enregistre le dessin dans un fichier image, par exemple `save("dessin.png")`. |
-| `width`, `height` | Dimensions fixées par `size()`. Voir la remarque plus bas sur `from ag2 import *`. |
+| `width`, `height` | Largeur et hauteur fixées par le dernier `size()`, utilisables comme en Processing : `line(0, 0, width, height)`. |
 
 ## Couleurs
 
@@ -81,12 +81,6 @@ Hors notebook (script Python lancé dans un terminal), rien ne s'affiche : utili
 
 ## Remarque sur `width` et `height`
 
-Avec `from ag2 import *`, Python copie `width` et `height` au moment de l'import, quand ils valent encore 0 : ils ne sont pas mis à jour par `size()`. Pour les utiliser, importer aussi le module et écrire `ag2.width`, `ag2.height` :
+Avec `from algographic import *`, Python copie les noms une fois, au moment de l'import. Pour que `width` et `height` suivent quand même `size()`, comme en Processing, `size()` met à jour ces deux variables dans le programme qui l'appelle (le notebook, le script, ou le module où `setup()` est définie). Avec `import algographic`, on écrit `algographic.width` et `algographic.height`.
 
-```python
-import ag2
-from ag2 import *
-
-size(400, 200)
-line(0, 0, ag2.width, ag2.height)
-```
+Conséquence : `width` et `height` sont réservés, comme en Processing. Une variable du même nom serait remplacée au prochain `size()`.

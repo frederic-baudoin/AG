@@ -2,7 +2,7 @@
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from ag2 import *
+from algographic import *
 
 
 def maison(x, y, t):

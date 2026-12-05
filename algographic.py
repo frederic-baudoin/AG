@@ -5,6 +5,7 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.patches import Circle, Ellipse, Rectangle, Polygon, Arc
 import random as rd
 import io
+import sys
 
 try:
     from IPython import get_ipython
@@ -15,7 +16,7 @@ except Exception:
     Image = None
 
 
-AG_VERSION = "2026-12-05-01"
+AG_VERSION = "2026-12-05-02"
 
 _fig = None
 _ax = None
@@ -275,6 +276,21 @@ def _make_background(color):
     _ax.add_patch(_background_shape)
 
 
+def _publier_dimensions(espace):
+
+    # On ne touche qu'a un espace qui a importe size() directement
+    # (from algographic import *), pas a celui qui fait
+    # "import algographic" et ecrit algographic.width.
+    if espace is globals():
+        return
+
+    if espace.get("size") is not size:
+        return
+
+    espace["width"] = width
+    espace["height"] = height
+
+
 def size(w, h):
 
     global _fig, _ax, _canvas, _background_shape
@@ -285,6 +301,12 @@ def size(w, h):
 
     width = w
     height = h
+
+    # Comme en Processing, width et height doivent etre lisibles
+    # directement apres "from algographic import *". Cet import copie
+    # les noms une fois pour toutes ; on met donc aussi a jour les
+    # variables de l'espace qui a appele size().
+    _publier_dimensions(sys._getframe(1).f_globals)
 
     # Comme dans Processing, chaque dessin repart des reglages par
     # defaut : rien n'est herite du dessin precedent.

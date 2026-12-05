@@ -417,7 +417,7 @@ def convert_folder(folder="."):
 
 def convert_and_run_and_save_image(code_java, nom_image):
     """
-    Convertit du Processing Java en Python, execute le code avec ag2.py,
+    Convertit du Processing Java en Python, execute le code avec algographic.py,
     puis enregistre le dessin dans le repertoire images.
 
     Exemple :
@@ -456,10 +456,10 @@ def convert_and_run_and_save_image(code_java, nom_image):
     )
 
     if not code_python.lstrip().startswith(
-        "from ag2 import *"
+        "from algographic import *"
     ):
         code_python = (
-            "from ag2 import *\n\n"
+            "from algographic import *\n\n"
             + code_python
         )
 
@@ -470,8 +470,8 @@ def convert_and_run_and_save_image(code_java, nom_image):
     )
 
     # Chaque appel doit commencer avec un dessin neuf.
-    if "ag2" in sys.modules:
-        del sys.modules["ag2"]
+    if "algographic" in sys.modules:
+        del sys.modules["algographic"]
 
     espace = {
         "__name__": "__main__"
@@ -490,7 +490,7 @@ def convert_and_run_and_save_image(code_java, nom_image):
 
     if not callable(fonction_save):
         raise RuntimeError(
-            "La fonction save() de ag2.py est introuvable."
+            "La fonction save() de algographic.py est introuvable."
         )
 
     fonction_save(chemin_image)

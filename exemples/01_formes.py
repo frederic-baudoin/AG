@@ -2,7 +2,7 @@
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from ag2 import *
+from algographic import *
 
 size(400, 300)
 background(230)
@@ -34,6 +34,6 @@ arc(340, 200, 80, 80, 0, 180)
 # du texte
 fill(0)
 textSize(14)
-text("ag2", 20, 260)
+text("algographic", 20, 260)
 
 save(os.path.join(os.path.dirname(__file__), "images", "01_formes.png"))

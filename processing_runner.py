@@ -851,10 +851,10 @@ def _renommer_pour_gris(code, palette):
 
 
 # ============================================================
-# EXECUTION AVEC ag2
+# EXECUTION AVEC algographic
 # ============================================================
 
-_FONCTIONS_AG2 = (
+_FONCTIONS_ALGOGRAPHIC = (
     "size", "background", "stroke", "noStroke",
     "fill", "noFill", "strokeWeight", "point",
     "line", "circle", "ellipse", "rect", "square",
@@ -863,30 +863,30 @@ _FONCTIONS_AG2 = (
 )
 
 
-def _preparer_pour_ag2(code_python):
+def _preparer_pour_algographic(code_python):
 
-    # Avec "from ag2 import *", width et height seraient copies avant
+    # Avec "from algographic import *", width et height seraient copies avant
     # l'appel a size() et resteraient donc egaux a 0. On les lit
     # directement dans le module afin de toujours obtenir leur valeur
     # actualisee.
-    code_python = re.sub(r"(?<![\w.])width\b", "ag2.width", code_python)
-    code_python = re.sub(r"(?<![\w.])height\b", "ag2.height", code_python)
+    code_python = re.sub(r"(?<![\w.])width\b", "algographic.width", code_python)
+    code_python = re.sub(r"(?<![\w.])height\b", "algographic.height", code_python)
 
     # Appels explicites au module : on evite toute copie ou collision
-    # de noms provoquee par "from ag2 import *".
-    for nom_fonction in _FONCTIONS_AG2:
+    # de noms provoquee par "from algographic import *".
+    for nom_fonction in _FONCTIONS_ALGOGRAPHIC:
         code_python = re.sub(
             r"(?<![\w.])" + nom_fonction + r"\s*\(",
-            "ag2." + nom_fonction + "(",
+            "algographic." + nom_fonction + "(",
             code_python
         )
 
     return (
-        "import ag2\n"
-        "if not hasattr(ag2, 'dist'):\n"
+        "import algographic\n"
+        "if not hasattr(algographic, 'dist'):\n"
         "    def _dist(x1, y1, x2, y2):\n"
         "        return ((x2-x1)**2 + (y2-y1)**2)**0.5\n"
-        "    ag2.dist = _dist\n"
+        "    algographic.dist = _dist\n"
         "from math import sin, cos, tan, asin, acos, atan, atan2, "
         "sqrt, pow, floor, ceil, exp, log, degrees, radians\n"
         "PI = 3.141592653589793\n"
@@ -899,14 +899,14 @@ def _preparer_pour_ag2(code_python):
 
 def _executer_et_enregistrer(code_python, chemin_image, graine):
 
-    import ag2
+    import algographic
 
     # Meme graine pour la version couleur et la version grise :
     # les dessins aleatoires sont identiques.
-    ag2.randomSeed(graine)
+    algographic.randomSeed(graine)
 
     programme = compile(
-        _preparer_pour_ag2(code_python),
+        _preparer_pour_algographic(code_python),
         "<code Processing converti>",
         "exec"
     )
@@ -921,18 +921,18 @@ def _executer_et_enregistrer(code_python, chemin_image, graine):
     if callable(espace.get("draw")):
         espace["draw"]()
 
-    module_ag2 = espace.get("ag2")
+    module_algographic = espace.get("algographic")
 
-    if module_ag2 is None:
-        raise RuntimeError("Le module ag2.py est introuvable.")
+    if module_algographic is None:
+        raise RuntimeError("Le module algographic.py est introuvable.")
 
-    module_ag2.save(chemin_image)
+    module_algographic.save(chemin_image)
 
     if not __import__("os").path.isfile(chemin_image):
         raise RuntimeError("Le dessin n'a pas ete enregistre.")
 
-    # Evite qu'un ancien hook de ag2 reaffiche la figure.
-    module_ag2._dirty = False
+    # Evite qu'un ancien hook de algographic reaffiche la figure.
+    module_algographic._dirty = False
 
 
 def _forcer_niveaux_de_gris(chemin_image):
@@ -957,7 +957,7 @@ def convert_and_run_and_save_image(
     graine=None
 ):
     """
-    Convertit du Processing Java en Python, execute le code avec ag2.py
+    Convertit du Processing Java en Python, execute le code avec algographic.py
     et enregistre :
 
         images/<nom>.png         dessin en couleur
