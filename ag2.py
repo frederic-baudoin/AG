@@ -15,7 +15,7 @@ except Exception:
     Image = None
 
 
-AG_VERSION = "2026-11-05-02"
+AG_VERSION = "2026-12-05-01"
 
 _fig = None
 _ax = None
@@ -36,6 +36,7 @@ _scaleY = 1.0
 
 _dirty = False
 _hook_registered = False
+_last_setup = None
 
 
 BLACK = "#000000"
@@ -169,9 +170,42 @@ def _png_bytes():
     return buffer.getvalue()
 
 
+def _run_setup():
+
+    # Comme en Processing, setup() est le programme principal : si la
+    # cellule qui vient de s'executer a defini une fonction setup(), on
+    # l'execute automatiquement. Elle est relancee seulement quand la
+    # fonction est (re)definie, pas a chaque cellule.
+
+    global _last_setup
+
+    if get_ipython is None:
+        return
+
+    ip = get_ipython()
+
+    if ip is None:
+        return
+
+    f = ip.user_ns.get("setup")
+
+    if not callable(f) or f is _last_setup:
+        return
+
+    _last_setup = f
+
+    try:
+        f()
+    except Exception:
+        import traceback
+        traceback.print_exc()
+
+
 def _display_once(*args, **kwargs):
 
     global _dirty
+
+    _run_setup()
 
     if not _dirty:
         return
