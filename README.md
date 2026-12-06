@@ -57,6 +57,19 @@ Le dossier [exemples](exemples) contient des programmes courts, chacun avec l'im
 
 Pour les relancer : `python exemples/02_grille.py` (l'image est réécrite dans `exemples/images`).
 
+## Notebooks d'exercices
+
+Le dossier [notebooks](notebooks) contient des séries d'exercices prêtes à l'emploi : énoncé, cellule de réponse, indice et correction repliés.
+
+| Notebook | Contenu | Ouvrir |
+|---|---|---|
+| [ALGO_Graphique_boucles.ipynb](notebooks/ALGO_Graphique_boucles.ipynb) | rappels sur `while`, `for` et `range`, puis 11 exercices de dessin : boucles simples, jeu du chaos, boucles imbriquées, cercles de Ford | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frederic-baudoin/AG/blob/main/notebooks/ALGO_Graphique_boucles.ipynb) |
+| [boucles_simples.ipynb](notebooks/boucles_simples.ipynb) | 17 exercices sur `for` et `while`, en console puis en dessin | [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/frederic-baudoin/AG/blob/main/notebooks/boucles_simples.ipynb) |
+
+![Quelques dessins du notebook ALGO_Graphique_boucles](notebooks/images/algo_graphique_boucles/apercu.png)
+
+Dans `ALGO_Graphique_boucles.ipynb`, les indices et les corrections sont des cellules repliées : dans Colab, cliquer sur « Afficher le code » ; dans Jupyter (version 7 ou JupyterLab), cliquer sur les trois points `•••` de la cellule. Les corrections peuvent aussi être exécutées directement.
+
 ## Différences avec Processing
 
 - Les couleurs s'écrivent entre guillemets : `fill("#FF8800")`.
