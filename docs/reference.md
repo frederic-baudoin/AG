@@ -63,6 +63,12 @@ Les formes sont dessinées dans l'ordre des instructions : la dernière passe pa
 
 `scale(s)` multiplie toutes les coordonnées et les tailles par `s` ; `scale(sx, sy)` utilise deux facteurs différents. Les appels se cumulent : `scale(2)` puis `scale(3)` donnent une échelle de 6. L'épaisseur du trait et la taille du texte suivent l'échelle. `size()` remet l'échelle à 1.
 
+## Calcul
+
+| Fonction | Renvoie |
+|---|---|
+| `dist(x1, y1, x2, y2)` | la distance entre les points (x1, y1) et (x2, y2) |
+
 ## Hasard
 
 | Fonction | Renvoie |

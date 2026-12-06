@@ -16,7 +16,7 @@ except Exception:
     Image = None
 
 
-AG_VERSION = "2026-12-05-02"
+AG_VERSION = "2026-12-06-01"
 
 _fig = None
 _ax = None
@@ -604,6 +604,12 @@ def random(a, b=None):
 def randomSeed(seed):
 
     rd.seed(seed)
+
+
+def dist(x1, y1, x2, y2):
+
+    # Distance entre les points (x1, y1) et (x2, y2), comme dist() en Processing.
+    return ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
 
 
 def clear():

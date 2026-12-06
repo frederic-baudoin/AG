@@ -37,6 +37,7 @@ En dehors d'un notebook, on termine par `save("dessin.png")`.
 | Formes | `point`, `line`, `rect`, `square`, `circle`, `ellipse`, `triangle`, `arc` |
 | Texte | `textSize`, `text` |
 | Échelle | `scale` |
+| Calcul | `dist` |
 | Hasard | `random`, `randomSeed` |
 
 Le détail de chaque fonction est dans [docs/reference.md](docs/reference.md).
